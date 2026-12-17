@@ -1,0 +1,126 @@
+---
+import BrandMark from './BrandMark.astro';
+import { PARTNER_BRANDS, SITE } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<footer class="bg-[#0d1013] text-ink-dark border-t border-ink-dark/12">
+  <div class="mx-auto max-w-[84rem] px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Brand & Institutional Statement -->
+      <div class="lg:col-span-5">
+        <a href={withBase('/')} class="inline-flex no-underline" aria-label="Ata Yalıtım İnşaat ana sayfa">
+          <BrandMark />
+        </a>
+        <p class="prose-measure mt-5 text-sm leading-relaxed text-steel-400">
+          1980 yılından bu yana Ankara'da su yalıtımı, temel/drenaj, kenet çatı, polyurea, epoksi
+          zemin ve yapı izolasyonu alanında mühendislik odaklı kalıcı çözümler üretiyoruz.
+        </p>
+
+        <div class="mt-6 border-t border-ink-dark/10 pt-5">
+          <p class="font-mono text-[0.7rem] font-bold tracking-[0.18em] text-brass-bright uppercase">
+            ÇALIŞTIĞIMIZ GLOBAL MARKALAR
+          </p>
+          <ul class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 font-display text-sm font-bold tracking-wider text-ink-dark/90 uppercase" role="list">
+            {PARTNER_BRANDS.map((brand) => (
+              <li>{brand.name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="lg:col-span-3">
+        <h2 class="font-mono text-xs font-bold tracking-[0.18em] text-brass-bright uppercase">
+          SAYFALAR
+        </h2>
+        <nav aria-label="Alt menü" class="mt-4">
+          <ul class="space-y-2.5 text-sm" role="list">
+            <li>
+              <a href={withBase('/')} class="text-steel-400 hover:text-ink-dark transition-colors no-underline">
+                Ana Sayfa
+              </a>
+            </li>
+            <li>
+              <a href={withBase('/uzmanliklar/')} class="text-steel-400 hover:text-ink-dark transition-colors no-underline">
+                12 Uzmanlık Alanı
+              </a>
+            </li>
+            <li>
+              <a href={withBase('/waterproof-beton-008/')} class="text-steel-400 hover:text-ink-dark transition-colors no-underline">
+                Waterproof Beton - 008
+              </a>
+            </li>
+            <li>
+              <a href={withBase('/kurumsal/')} class="text-steel-400 hover:text-ink-dark transition-colors no-underline">
+                Kurumsal &amp; 1980 Mirasımız
+              </a>
+            </li>
+            <li>
+              <a href={withBase('/iletisim/')} class="text-steel-400 hover:text-ink-dark transition-colors no-underline">
+                İletişim &amp; Ücretsiz Keşif
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Verified Contact Details -->
+      <div class="lg:col-span-4">
+        <h2 class="font-mono text-xs font-bold tracking-[0.18em] text-brass-bright uppercase">
+          YENİMAHALLE MERKEZ &amp; İLETİŞİM
+        </h2>
+        <address class="mt-4 space-y-3 not-italic text-sm text-steel-400">
+          <p class="leading-relaxed text-ink-dark/90">
+            {SITE.address}
+          </p>
+          <p>
+            <span class="font-mono text-xs text-steel-400 uppercase block">Telefon &amp; WhatsApp</span>
+            <a
+              href={SITE.phoneHref}
+              class="font-mono text-base font-bold text-brass-bright hover:text-ink-dark transition-colors no-underline"
+            >
+              {SITE.phoneInternational}
+            </a>
+          </p>
+          <p>
+            <span class="font-mono text-xs text-steel-400 uppercase block">E-posta</span>
+            <a
+              href={SITE.emailHref}
+              class="text-ink-dark/90 hover:text-brass-bright transition-colors no-underline"
+            >
+              {SITE.email}
+            </a>
+          </p>
+          <p>
+            <span class="font-mono text-xs text-steel-400 uppercase block">Çalışma Saatleri</span>
+            <span class="text-ink-dark/90">{SITE.workingHours}</span>
+          </p>
+          <p class="pt-1">
+            <a
+              href={SITE.mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-brass-bright uppercase no-underline hover:text-ink-dark transition-colors"
+            >
+              <span>Google Haritalar Yol Tarifi</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-ink-dark/10 pt-6 text-xs text-steel-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        &copy; {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.
+      </p>
+      <p class="font-mono text-[0.72rem] tracking-wider uppercase text-steel-400">
+        1980'DEN GÜNÜMÜZE · YENİMAHALLE / ANKARA
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import { withBase, absoluteUrl } from '../utils/paths';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  ogImage = 'images/og-ata.png',
+  canonicalPath = '/',
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
+const ogImageUrl = absoluteUrl(ogImage, Astro.site);
+const faviconUrl = withBase('favicon.svg');
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE.name,
+  url: canonicalUrl,
+  telephone: SITE.phoneInternational,
+  email: SITE.email,
+  foundingDate: String(SITE.foundedYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Cumhuriyet Mahallesi, 5427. Sokak No: 1/20',
+    addressLocality: 'Yenimahalle',
+    addressRegion: 'Ankara',
+    postalCode: '06370',
+    addressCountry: 'TR',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '08:00',
+      closes: '19:00',
+    },
+  ],
+  areaServed: ['Çankaya', 'Yenimahalle', 'Ankara'],
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121518" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts: Barlow Condensed + Inter + Space Mono (Turkish latin-ext included) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData ?? defaultJsonLd)}
+    />
+  </head>
+  <body class="bg-anthracite text-ink-dark selection:bg-brass/30 selection:text-ink-dark">
+    <a href="#main-content" class="skip-link visually-hidden">Ana içeriğe atla</a>
+    <slot />
+
+    <script>
+      // Progressive enhancement fallback for CSS scroll-driven animations (Modern Web Guidance)
+      const supportsScrollTimeline = CSS.supports(
+        '(animation-timeline: view()) and (animation-range: entry)'
+      );
+      const allowsMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+      if (!supportsScrollTimeline && allowsMotion) {
+        const nodes = document.querySelectorAll<HTMLElement>('.reveal-on-scroll');
+        if (nodes.length > 0 && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('reveal-io-visible');
+                  io.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+          );
+
+          nodes.forEach((el) => {
+            el.classList.add('reveal-io-pending');
+            io.observe(el);
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

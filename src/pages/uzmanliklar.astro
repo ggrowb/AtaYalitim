@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import DisciplineMatrix from '../components/DisciplineMatrix.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { PARTNER_BRANDS, SITE } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Uzmanlık Alanları | Ata Yalıtım İnşaat — 12 Mühendislik Disiplini"
+  description="Su yalıtımı, temel ve drenaj, dilatasyon, otopark, bitümlü/TPO membran, kenet çatı, havuz, epoksi zemin, polyurea, poliüretan köpük, asma tavan ve villa tadilatı."
+  canonicalPath="/uzmanliklar/"
+>
+  <SiteHeader currentPath="/uzmanliklar/" />
+
+  <main>
+    <DisciplineMatrix showAllLink={false} headingLevel="h1" />
+
+    <!-- Global Partner Systems Band -->
+    <section class="bg-anthracite text-ink-dark py-20 border-b border-ink-dark/12">
+      <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-bright uppercase">
+            GLOBAL MARKA EKOSİSTEMİ
+          </p>
+          <h2 class="type-h2 mt-3 text-ink-dark uppercase">
+            YALITIMDA UZMAN İTHAL MARKALARLA ÇALIŞIYORUZ
+          </h2>
+          <p class="prose-measure mt-4 text-base text-steel-400">
+            Doğru malzeme seçimi ve doğru detay işçiliğini bir araya getiriyor; her disiplinde
+            yapının teknik gereksinimine en uygun uluslararası sistemleri uyguluyoruz.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PARTNER_BRANDS.map((brand) => (
+            <article class="rounded-[0.25rem] border border-ink-dark/12 bg-steel-900 p-6">
+              <h3 class="font-display text-2xl font-extrabold tracking-wider text-brass-bright uppercase">
+                {brand.name}
+              </h3>
+              <p class="font-mono text-xs text-steel-400 mt-1">{brand.subtitle}</p>
+              <p class="mt-4 text-sm leading-relaxed text-[#cfd6df]">{brand.focus}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-4">
+          <a
+            href={withBase('/waterproof-beton-008/')}
+            class="inline-flex min-h-[3rem] items-center gap-2 rounded-[0.25rem] bg-brass px-6 py-3 text-sm font-bold tracking-wide text-anthracite uppercase no-underline transition-colors hover:bg-brass-bright"
+          >
+            <span>Kendi Ar-Ge Ürünümüz: Waterproof Beton - 008</span>
+          </a>
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex min-h-[3rem] items-center gap-2 rounded-[0.25rem] border border-ink-dark/25 px-6 py-3 font-mono text-sm font-bold text-ink-dark no-underline transition-colors hover:border-brass hover:text-brass-bright"
+          >
+            <span>Hemen Ara: {SITE.phoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

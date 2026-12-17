@@ -1,0 +1,23 @@
+{
+  "name": "ata-yalitim",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.6.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

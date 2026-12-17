@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Waterproof008Section from '../components/Waterproof008Section.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { WATERPROOF_008, SITE } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Waterproof Beton - 008 | Ata Yalıtım İnşaat Ar-Ge Beton Güçlendirici"
+  description="Ata Yalıtım Ar-Ge ürünü Waterproof Beton - 008: 0,4 mm kılcal çatlak onarımı, kendi kendini iyileştirme, donatı korozyon koruması, 5 L ve 20 L ambalaj seçenekleri."
+  canonicalPath="/waterproof-beton-008/"
+>
+  <SiteHeader currentPath="/waterproof-beton-008/" />
+
+  <main>
+    <!-- Technical Product Hero Header -->
+    <section class="bg-[#0d1013] text-ink-dark py-14 border-b border-ink-dark/12">
+      <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-bright uppercase">
+          {WATERPROOF_008.badge} · TEKNİK VERİ SAYFASI
+        </p>
+        <h1 id="main-content" tabindex="-1" class="type-hero mt-3 text-ink-dark uppercase">
+          {WATERPROOF_008.name}
+        </h1>
+        <p class="prose-measure mt-4 text-lg text-[#cfd6df]">
+          {WATERPROOF_008.lead}
+        </p>
+      </div>
+    </section>
+
+    <!-- Full Visual Showcase & All 6 Advantages -->
+    <Waterproof008Section compact={false} />
+
+    <!-- Accessible Technical Specification Table (Light Concrete Band) -->
+    <section class="band-light bg-concrete text-ink-light py-20 border-b border-steel-200">
+      <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-deep uppercase">
+            TEKNİK ÖZET TABLOSU
+          </p>
+          <h2 class="type-h2 mt-2 text-ink-light uppercase">
+            PERFORMANS VE AMBALAJ ÖZELLİKLERİ
+          </h2>
+        </div>
+
+        <div class="mt-8 overflow-x-auto rounded-[0.25rem] border border-steel-200 bg-pure">
+          <table class="w-full border-collapse text-left text-sm">
+            <caption class="sr-only">
+              Waterproof Beton - 008 teknik özellikleri ve ambalaj bilgileri
+            </caption>
+            <thead>
+              <tr class="border-b border-steel-200 bg-anthracite text-ink-dark">
+                <th scope="col" class="px-6 py-4 font-mono text-xs font-bold tracking-wider uppercase">
+                  Özellik
+                </th>
+                <th scope="col" class="px-6 py-4 font-mono text-xs font-bold tracking-wider uppercase">
+                  Teknik Tanım
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-steel-200">
+              {WATERPROOF_008.specsTable.map((row) => (
+                <tr class="hover:bg-concrete/70">
+                  <th scope="row" class="px-6 py-4 font-semibold text-ink-light whitespace-nowrap">
+                    {row.property}
+                  </th>
+                  <td class="px-6 py-4 text-[#3b4553]">
+                    {row.value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={withBase('/iletisim/?hizmet=Waterproof%20Beton%20-%20008#kesif-formu')}
+            class="inline-flex min-h-[3.1rem] items-center gap-2 rounded-[0.25rem] bg-anthracite px-6 py-3 text-sm font-bold tracking-wide text-ink-dark uppercase no-underline transition-colors hover:bg-steel-800"
+          >
+            <span>5 L / 20 L Sipariş &amp; Proje Teklifi Al</span>
+          </a>
+          <a
+            href={SITE.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[3.1rem] items-center gap-2 rounded-[0.25rem] border border-ink-light/25 bg-pure px-6 py-3 text-sm font-bold tracking-wide text-ink-light uppercase no-underline transition-colors hover:border-brass hover:text-brass-deep"
+          >
+            <span>WhatsApp Teknik Destek ({SITE.phoneDisplay})</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

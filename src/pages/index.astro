@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import DisciplineMatrix from '../components/DisciplineMatrix.astro';
+import Waterproof008Section from '../components/Waterproof008Section.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import {
+  EXECUTION_STEPS,
+  FAQ_ITEMS,
+  PARTNER_BRANDS,
+  PRINCIPLES,
+  SITE,
+} from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Ata Yalıtım İnşaat | 1980'den Bu Yana Ankara Su Yalıtımı & İzolasyon"
+  description="1980'den bu yana Ankara Yenimahalle ve Çankaya başta olmak üzere tüm ilçelerde su yalıtımı, temel/drenaj, kenet çatı, polyurea, epoksi zemin ve Waterproof Beton - 008 çözümleri."
+  canonicalPath="/"
+>
+  <SiteHeader currentPath="/" />
+
+  <main>
+    <!-- HERO: Monumental Full-Bleed Steel Authority -->
+    <section class="relative isolate overflow-hidden bg-anthracite text-ink-dark border-b border-ink-dark/12">
+      <!-- Background Architectural Visual (LCP Hero Image — kenet çatı + reinforced concrete on right) -->
+      <div class="absolute inset-0 -z-10">
+        <img
+          src={withBase('images/hero-engineering-authority.png')}
+          alt="Ata Yalıtım İnşaat modern kenet çatı ve betonarme yapı mühendisliği mimari görseli"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          class="h-full w-full object-cover object-right opacity-90"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-r from-[#121518] via-[#121518]/80 to-[#121518]/15"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-t from-[#121518] via-transparent to-[#121518]/40"
+        ></div>
+      </div>
+
+      <div class="mx-auto max-w-[84rem] px-4 pt-16 pb-12 sm:px-6 lg:px-8 lg:pt-24 lg:pb-16">
+        <div class="max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-3 border border-brass/55 bg-[#121518]/85 px-3.5 py-1.5 font-mono text-xs font-bold tracking-[0.18em] text-brass-bright uppercase">
+            <span>EST. 1980</span>
+            <span aria-hidden="true" class="text-steel-500">·</span>
+            <span>40+ YILLIK MÜHENDİSLİK TECRÜBESİ</span>
+          </div>
+
+          <h1 id="main-content" tabindex="-1" class="type-hero mt-6 text-ink-dark uppercase">
+            ANKARA'DA KALICI SU YALITIMI VE YAPI İZOLASYONU
+          </h1>
+
+          <blockquote class="mt-6 max-w-2xl border-s-4 border-brass bg-[#121518]/82 backdrop-blur-xs px-5 py-4">
+            <p class="text-lg font-semibold leading-snug text-ink-dark sm:text-xl">
+              “{SITE.manifestoLead}”
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-[#d7dde5]">
+              {SITE.manifestoBody}
+            </p>
+          </blockquote>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#iletisim"
+              class="inline-flex min-h-[3.25rem] items-center gap-2.5 rounded-[0.25rem] bg-brass px-7 py-3.5 text-sm font-bold tracking-wider text-anthracite uppercase no-underline transition-colors hover:bg-brass-bright"
+            >
+              <span>Ücretsiz Keşif Talep Et</span>
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href={SITE.phoneHref}
+              class="inline-flex min-h-[3.25rem] items-center gap-2.5 rounded-[0.25rem] border border-ink-dark/40 bg-[#121518]/85 px-6 py-3.5 font-mono text-sm font-bold tracking-wider text-ink-dark no-underline transition-colors hover:border-brass hover:text-brass-bright"
+            >
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>{SITE.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Institutional Proof Spec Strip -->
+        <dl
+          class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[0.25rem] border border-ink-dark/15 bg-ink-dark/15 sm:grid-cols-4"
+          aria-label="Kurumsal güvence özeti"
+        >
+          <div class="bg-[#121518]/92 px-5 py-4 backdrop-blur-xs">
+            <dt class="font-mono text-[0.68rem] tracking-widest text-steel-400 uppercase">
+              Kuruluş Yılı
+            </dt>
+            <dd class="font-display text-3xl font-extrabold text-brass-bright mt-0.5">
+              1980
+            </dd>
+          </div>
+          <div class="bg-[#121518]/92 px-5 py-4 backdrop-blur-xs">
+            <dt class="font-mono text-[0.68rem] tracking-widest text-steel-400 uppercase">
+              Saha Disiplini
+            </dt>
+            <dd class="font-display text-3xl font-extrabold text-ink-dark mt-0.5">
+              12 Uzmanlık
+            </dd>
+          </div>
+          <div class="bg-[#121518]/92 px-5 py-4 backdrop-blur-xs">
+            <dt class="font-mono text-[0.68rem] tracking-widest text-steel-400 uppercase">
+              Kendi Ar-Ge Ürünü
+            </dt>
+            <dd class="font-display text-2xl font-bold text-ink-dark mt-1 leading-tight">
+              Waterproof Beton - 008
+            </dd>
+          </div>
+          <div class="bg-[#121518]/92 px-5 py-4 backdrop-blur-xs">
+            <dt class="font-mono text-[0.68rem] tracking-widest text-steel-400 uppercase">
+              Ulaşılabilirlik
+            </dt>
+            <dd class="font-display text-2xl font-bold text-ink-dark mt-1 leading-tight">
+              7 Gün · 08:00–19:00
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Anchored Global Partner Authority Bar -->
+      <div class="border-t border-ink-dark/12 bg-[#0d1013]/95">
+        <div class="mx-auto max-w-[84rem] px-4 py-5 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p class="font-mono text-xs font-bold tracking-[0.16em] text-brass-bright uppercase">
+              UZMAN İTHAL MARKALAR VE YAZILI İŞÇİLİK GARANTİSİ
+            </p>
+            <ul
+              class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:flex lg:items-center lg:gap-8"
+              role="list"
+              aria-label="Çalıştığımız global markalar"
+            >
+              {PARTNER_BRANDS.map((brand) => (
+                <li class="flex flex-col border-s border-brass/35 ps-3">
+                  <span class="font-display text-xl font-extrabold tracking-wider text-ink-dark uppercase">
+                    {brand.name}
+                  </span>
+                  <span class="font-mono text-[0.65rem] text-steel-400">
+                    {brand.subtitle}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-DISCIPLINE FILTERABLE ENGINEERING MATRIX (Light Concrete Band) -->
+    <DisciplineMatrix showAllLink={true} headingLevel="h2" />
+
+    <!-- SIGNATURE R&D SPOTLIGHT: WATERPROOF BETON - 008 (Dark Anthracite Band) -->
+    <Waterproof008Section compact={true} />
+
+    <!-- HERITAGE, 4 PRINCIPLES & 3-STEP EXECUTION AUTHORITY (Light Concrete Band) -->
+    <section
+      id="kurumsal"
+      class="band-light bg-concrete text-ink-light py-20 lg:py-28 border-b border-steel-200"
+    >
+      <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-deep uppercase">
+              1980 → GÜNÜMÜZ · KURUMSAL YAKLAŞIMIMIZ
+            </p>
+            <h2 class="type-h2 mt-3 text-ink-light uppercase">
+              40+ YILDIR DEĞİŞMEYEN UYGULAMA DİSİPLİNİ
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="prose-measure text-base text-[#3b4553]">
+              Yenimahalle ve Çankaya başta olmak üzere Ankara'nın tüm ilçelerinde hem yeni projelerde
+              hem mevcut yapılarda doğru detay çözümü ve şeffaf mühendislik yaklaşımıyla çalışıyoruz.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Core Principles with CSS Subgrid -->
+        <div class="principles-grid mt-12">
+          {PRINCIPLES.map((item) => (
+            <article class="principle-card reveal-on-scroll rounded-[0.25rem] border border-steel-200 bg-pure p-6">
+              <span class="font-mono text-sm font-bold tracking-[0.18em] text-brass-deep">
+                {item.code}
+              </span>
+              <h3 class="type-h3 mt-3 text-ink-light uppercase">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#3b4553]">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <!-- 3-Step Execution Method Strip -->
+        <div class="mt-14 rounded-[0.25rem] border border-ink-light/15 bg-anthracite text-ink-dark p-7 sm:p-10">
+          <div class="flex flex-col gap-3 border-b border-ink-dark/12 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-mono text-xs font-bold tracking-[0.18em] text-brass-bright uppercase">
+                UYGULAMA METODOLOJİMİZ
+              </p>
+              <h3 class="type-h2 mt-2 text-ink-dark uppercase">
+                3 ADIMDA KALICI SONUÇ
+              </h3>
+            </div>
+            <a
+              href={withBase('/kurumsal/')}
+              class="font-mono text-xs font-bold tracking-wider text-brass-bright uppercase no-underline hover:text-ink-dark transition-colors"
+            >
+              Kurumsal Detayları İncele →
+            </a>
+          </div>
+
+          <ol class="mt-8 grid gap-6 md:grid-cols-3" role="list">
+            {EXECUTION_STEPS.map((step) => (
+              <li class="relative border-s-2 border-brass/50 ps-5">
+                <span class="font-mono text-xs font-bold tracking-[0.2em] text-brass-bright">
+                  ADIM {step.step}
+                </span>
+                <h4 class="font-display text-2xl font-bold text-ink-dark uppercase mt-1.5">
+                  {step.title}
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-steel-400">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Accessible Native <details>/<summary> Technical FAQ -->
+        <div class="mt-16 grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs font-bold tracking-[0.18em] text-brass-deep uppercase">
+              SIK SORULAN TEKNİK SORULAR
+            </p>
+            <h2 class="type-h2 mt-2 text-ink-light uppercase">
+              KEŞİF VE UYGULAMA HAKKINDA
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#3b4553]">
+              Hizmet bölgemiz, global marka sistemlerimiz, etaplı otopark çözümlerimiz ve Ar-Ge
+              ürünümüz hakkında merak edilenler.
+            </p>
+          </div>
+
+          <div class="ata-accordion space-y-3 lg:col-span-8">
+            {FAQ_ITEMS.map((faq, index) => (
+              <details open={index === 0}>
+                <summary>{faq.question}</summary>
+                <div class="px-5 pb-5 ps-11 text-sm leading-relaxed text-[#3b4553]">
+                  <p>{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YENİMAHALLE OFFICE, 7-DAY CONTACT & MAP BAND (Dark Steel Split) -->
+    <section
+      id="iletisim"
+      class="steel-blueprint bg-anthracite text-ink-dark py-20 lg:py-28"
+    >
+      <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <!-- Left: Verified Contact Cards & Embedded Map -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div>
+              <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-bright uppercase">
+                YENİMAHALLE MERKEZ OFİS · 7 GÜN HİZMET
+              </p>
+              <h2 class="type-h2 mt-3 text-ink-dark uppercase">
+                YERİNDE KEŞİF İÇİN HEMEN ULAŞIN
+              </h2>
+              <p class="prose-measure mt-3 text-base text-steel-400">
+                {SITE.serviceArea}
+              </p>
+            </div>
+
+            <dl class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-[0.25rem] border border-ink-dark/12 bg-steel-900 p-5">
+                <dt class="font-mono text-xs tracking-wider text-brass-bright uppercase">
+                  Telefon &amp; WhatsApp
+                </dt>
+                <dd class="mt-2">
+                  <a
+                    href={SITE.phoneHref}
+                    class="font-mono text-lg font-bold text-ink-dark hover:text-brass-bright transition-colors no-underline"
+                  >
+                    {SITE.phoneInternational}
+                  </a>
+                  <p class="mt-1 text-xs text-steel-400">{SITE.workingHours}</p>
+                </dd>
+              </div>
+
+              <div class="rounded-[0.25rem] border border-ink-dark/12 bg-steel-900 p-5">
+                <dt class="font-mono text-xs tracking-wider text-brass-bright uppercase">
+                  E-posta
+                </dt>
+                <dd class="mt-2">
+                  <a
+                    href={SITE.emailHref}
+                    class="break-all text-base font-semibold text-ink-dark hover:text-brass-bright transition-colors no-underline"
+                  >
+                    {SITE.email}
+                  </a>
+                  <p class="mt-1 text-xs text-steel-400">Proje ve teknik teklif talepleri</p>
+                </dd>
+              </div>
+
+              <div class="rounded-[0.25rem] border border-ink-dark/12 bg-steel-900 p-5 sm:col-span-2">
+                <dt class="font-mono text-xs tracking-wider text-brass-bright uppercase">
+                  Merkez Adres
+                </dt>
+                <dd class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span class="text-sm leading-relaxed text-ink-dark/95">{SITE.address}</span>
+                  <a
+                    href={SITE.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-[0.25rem] border border-brass/50 px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-brass-bright uppercase no-underline hover:bg-brass hover:text-anthracite transition-colors"
+                  >
+                    Yol Tarifi Al
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Accessible Google Map Embed -->
+            <div class="overflow-hidden rounded-[0.25rem] border border-ink-dark/15 bg-steel-900">
+              <iframe
+                title="Ata Yalıtım İnşaat Yenimahalle Ankara Konum Haritası"
+                src={SITE.mapsEmbedUrl}
+                width="600"
+                height="300"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="h-[18.5rem] w-full border-0"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Right: Structured Engineering Quote Form -->
+          <div class="lg:col-span-6">
+            <QuoteForm formId="home-kesif-formu" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

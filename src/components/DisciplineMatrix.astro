@@ -1,0 +1,259 @@
+---
+import {
+  DISCIPLINES,
+  DISCIPLINE_CATEGORIES,
+  SITE,
+} from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  showAllLink?: boolean;
+  headingLevel?: 'h2' | 'h1';
+}
+
+const { showAllLink = true, headingLevel = 'h2' } = Astro.props;
+---
+
+<section
+  id="uzmanliklar"
+  class="band-light concrete-draft-grid bg-concrete text-ink-light py-20 lg:py-28 border-y border-steel-200"
+>
+  <div class="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs font-bold tracking-[0.2em] text-brass-deep uppercase">
+          12 MÜHENDİSLİK DİSİPLİNİ · ANKARA GENELİ UYGULAMA
+        </p>
+        {headingLevel === 'h1' ? (
+          <h1 id="main-content" tabindex="-1" class="type-hero mt-3 text-ink-light uppercase">
+            UZMANLIK ALANLARIMIZ
+          </h1>
+        ) : (
+          <h2 class="type-h2 mt-3 text-ink-light uppercase">
+            TEMELDEN ÇATIYA 12 UZMANLIK DİSİPLİNİ
+          </h2>
+        )}
+        <p class="prose-measure mt-4 text-base text-[#3b4553]">
+          Her yapı farklı su yüküne, hareket payına ve detay riskine sahiptir. Yerinde analizle
+          doğru sistemi belirliyor; Köster, Weber Saint-Gobain, Mapei ve Sika ürünleriyle kalıcı
+          uygulama yapıyoruz.
+        </p>
+      </div>
+
+      {showAllLink && (
+        <a
+          href={withBase('/uzmanliklar/')}
+          class="inline-flex min-h-[2.85rem] shrink-0 items-center gap-2 self-start rounded-[0.25rem] border border-ink-light/25 bg-pure px-5 py-2.5 text-sm font-bold tracking-wide text-ink-light uppercase no-underline transition-colors hover:border-brass hover:text-brass-deep lg:self-end"
+        >
+          <span>Tüm Teknik Detaylar</span>
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      )}
+    </div>
+
+    <!-- Interactive Category Filter Controls -->
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-steel-200 pb-5">
+      <div
+        class="filter-bar"
+        role="group"
+        aria-label="Uzmanlık kategorisine göre filtrele"
+      >
+        {DISCIPLINE_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class="discipline-filter-btn min-h-[2.75rem] cursor-pointer rounded-[0.25rem] border px-4 py-2 text-sm font-semibold transition-colors"
+            data-category={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+      <p
+        id="discipline-count"
+        class="font-mono text-xs font-bold tracking-wider text-[#495462] uppercase"
+        role="status"
+        aria-live="polite"
+      >
+        12 uzmanlık gösteriliyor
+      </p>
+    </div>
+
+    <!-- 12-Discipline Responsive Container-Query Grid -->
+    <div class="discipline-grid mt-8" id="discipline-grid">
+      {DISCIPLINES.map((item) => (
+        <div
+          class="discipline-card-wrap reveal-on-scroll"
+          data-discipline-card
+          data-category={item.category}
+        >
+          <article class="discipline-card">
+            <div class="flex items-center justify-between gap-3 border-b border-steel-200 pb-3">
+              <span class="font-mono text-xs font-bold tracking-[0.18em] text-brass-deep">
+                DIS-{item.code}
+              </span>
+              <span class="rounded-[0.2rem] bg-concrete px-2.5 py-1 font-mono text-[0.68rem] font-bold tracking-wider text-[#3b4553] uppercase">
+                {item.categoryLabel}
+              </span>
+            </div>
+
+            {headingLevel === 'h1' ? (
+              <h2 class="type-h3 mt-4 text-ink-light uppercase">
+                {item.title}
+              </h2>
+            ) : (
+              <h3 class="type-h3 mt-4 text-ink-light uppercase">
+                {item.title}
+              </h3>
+            )}
+
+            <p class="mt-3 text-sm leading-relaxed text-[#3b4553]">
+              {item.summary}
+            </p>
+
+            <ul class="mt-4 space-y-2 border-t border-steel-200/80 pt-4 text-sm text-[#27303b]" role="list">
+              {item.highlights.map((bullet) => (
+                <li class="flex items-start gap-2.5">
+                  <svg
+                    aria-hidden="true"
+                    class="mt-1 shrink-0 text-brass-deep"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="square"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto flex items-center justify-between gap-3 pt-5 border-t border-steel-200/80 mt-5">
+              <span class="font-mono text-[0.72rem] text-[#495462]">
+                {item.applicationScope}
+              </span>
+              <a
+                href={withBase(`/iletisim/?hizmet=${encodeURIComponent(item.title)}#kesif-formu`)}
+                class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-brass-deep uppercase no-underline hover:text-ink-light transition-colors"
+              >
+                <span>Keşif İste</span>
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+
+    <!-- Direct Field Support Strip -->
+    <div class="mt-10 flex flex-col gap-4 rounded-[0.25rem] border border-steel-200 bg-pure p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="font-mono text-xs font-bold tracking-[0.16em] text-brass-deep uppercase">
+          PROJE ÖZELİNDE SİSTEM SEÇİMİ
+        </p>
+        <p class="mt-1 text-base font-semibold text-ink-light">
+          Hangi sistemin yapınıza uygun olduğundan emin değil misiniz? Yerinde inceleme ile net
+          rapor sunuyoruz.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={SITE.phoneHref}
+          class="inline-flex min-h-[2.85rem] items-center gap-2 rounded-[0.25rem] bg-anthracite px-5 py-2.5 text-sm font-bold tracking-wide text-ink-dark uppercase no-underline transition-colors hover:bg-steel-800"
+        >
+          <span>{SITE.phoneDisplay}</span>
+        </a>
+        <a
+          href={SITE.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[2.85rem] items-center gap-2 rounded-[0.25rem] border border-ink-light/25 bg-concrete px-5 py-2.5 text-sm font-bold tracking-wide text-ink-light uppercase no-underline transition-colors hover:border-brass hover:text-brass-deep"
+        >
+          <span>WhatsApp Destek</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .discipline-filter-btn[aria-pressed="true"] {
+    background-color: #121518;
+    border-color: #121518;
+    color: #f3f5f7;
+  }
+
+  .discipline-filter-btn[aria-pressed="false"] {
+    background-color: #ffffff;
+    border-color: #cbd3de;
+    color: #14181d;
+  }
+
+  .discipline-filter-btn[aria-pressed="false"]:hover {
+    border-color: #c9973e;
+    color: #8e6319;
+  }
+
+  [data-discipline-card][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.discipline-filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('[data-discipline-card]');
+  const countEl = document.getElementById('discipline-count');
+
+  const applyFilter = (category: string) => {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const matches = category === 'all' || card.dataset.category === category;
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.category === category;
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    if (countEl) {
+      countEl.textContent = `${visibleCount} uzmanlık gösteriliyor`;
+    }
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.category || 'all');
+    });
+  });
+</script>

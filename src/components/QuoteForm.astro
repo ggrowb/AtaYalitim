@@ -1,0 +1,291 @@
+---
+import { DISCIPLINES, SITE } from '../data/site';
+
+interface Props {
+  formId?: string;
+}
+
+const { formId = 'kesif-formu' } = Astro.props;
+---
+
+<form
+  id={formId}
+  data-ata-quote-form
+  data-phone-raw="905063090806"
+  data-email={SITE.email}
+  class="rounded-[0.25rem] border border-ink-dark/15 bg-steel-900 p-6 sm:p-8"
+  aria-labelledby={`${formId}-heading`}
+  novalidate
+>
+  <div class="border-b border-ink-dark/12 pb-5">
+    <p class="font-mono text-xs font-bold tracking-[0.18em] text-brass-bright uppercase">
+      ÜCRETSİZ YERİNDE KEŞİF &amp; TEKNİK TEKLİF
+    </p>
+    <h3 id={`${formId}-heading`} class="type-h3 mt-2 text-ink-dark uppercase">
+      MÜHENDİSLİK KEŞİF FORMU
+    </h3>
+    <p class="mt-2 text-sm text-steel-400">
+      Formu doldurduğunuzda talebiniz doğrudan WhatsApp veya e-posta mesajı olarak hazırlanır;
+      haftanın 7 günü 08:00–19:00 arasında ekibimiz dönüş yapar.
+    </p>
+  </div>
+
+  <div class="mt-6 space-y-5">
+    <div>
+      <label for={`${formId}-name`} class="block text-sm font-semibold text-ink-dark mb-1.5">
+        Adınız Soyadınız <span aria-hidden="true" class="text-brass-bright">*</span>
+      </label>
+      <input
+        id={`${formId}-name`}
+        name="fullName"
+        type="text"
+        class="ata-input"
+        autocomplete="name"
+        enterkeyhint="next"
+        required
+        minlength="2"
+        aria-describedby={`${formId}-name-err`}
+      />
+      <p id={`${formId}-name-err`} class="mt-1.5 text-xs text-red-400" hidden></p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for={`${formId}-phone`} class="block text-sm font-semibold text-ink-dark mb-1.5">
+          Telefon Numaranız <span aria-hidden="true" class="text-brass-bright">*</span>
+        </label>
+        <input
+          id={`${formId}-phone`}
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          class="ata-input"
+          autocomplete="tel"
+          enterkeyhint="next"
+          placeholder="05XX XXX XX XX"
+          required
+          aria-describedby={`${formId}-phone-err`}
+        />
+        <p id={`${formId}-phone-err`} class="mt-1.5 text-xs text-red-400" hidden></p>
+      </div>
+
+      <div>
+        <label for={`${formId}-district`} class="block text-sm font-semibold text-ink-dark mb-1.5">
+          İlçe / Konum <span aria-hidden="true" class="text-brass-bright">*</span>
+        </label>
+        <input
+          id={`${formId}-district`}
+          name="district"
+          type="text"
+          class="ata-input"
+          autocomplete="address-level2"
+          enterkeyhint="next"
+          placeholder="Örn: Çankaya, Yenimahalle"
+          required
+          aria-describedby={`${formId}-district-err`}
+        />
+        <p id={`${formId}-district-err`} class="mt-1.5 text-xs text-red-400" hidden></p>
+      </div>
+    </div>
+
+    <div>
+      <label for={`${formId}-service`} class="block text-sm font-semibold text-ink-dark mb-1.5">
+        İlgilendiğiniz Uzmanlık veya Ürün
+      </label>
+      <select
+        id={`${formId}-service`}
+        name="service"
+        class="ata-input"
+      >
+        <option value="Yerinde Keşif / Genel Su Yalıtımı">Yerinde Keşif / Genel Su Yalıtımı</option>
+        <option value="Waterproof Beton - 008 (5 L / 20 L)">Waterproof Beton - 008 (5 L / 20 L)</option>
+        {DISCIPLINES.map((d) => (
+          <option value={d.title}>{d.title}</option>
+        ))}
+      </select>
+    </div>
+
+    <div>
+      <label for={`${formId}-notes`} class="block text-sm font-semibold text-ink-dark mb-1.5">
+        Yapı ve İhtiyaç Detayı
+      </label>
+      <p id={`${formId}-notes-hint`} class="mb-2 text-xs text-steel-400">
+        Yaklaşık m², yapı tipi (teras, bodrum, otopark, havuz, kenet çatı) veya sızıntı bilgisini paylaşabilirsiniz.
+      </p>
+      <textarea
+        id={`${formId}-notes`}
+        name="notes"
+        rows="4"
+        class="ata-input min-h-[6.5rem]"
+        aria-describedby={`${formId}-notes-hint`}
+        enterkeyhint="done"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+      <button
+        type="submit"
+        class="inline-flex min-h-[3.1rem] cursor-pointer items-center justify-center gap-2 rounded-[0.25rem] bg-brass px-6 py-3 text-sm font-bold tracking-wide text-anthracite uppercase transition-colors hover:bg-brass-bright"
+      >
+        <span>WhatsApp ile Keşif Talebi Gönder</span>
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </button>
+
+      <a
+        href={SITE.emailHref}
+        class="inline-flex min-h-[3.1rem] items-center justify-center rounded-[0.25rem] border border-ink-dark/25 px-5 py-3 text-sm font-semibold text-ink-dark no-underline transition-colors hover:border-brass hover:text-brass-bright"
+      >
+        E-posta ile Gönder
+      </a>
+    </div>
+
+    <div
+      id={`${formId}-status`}
+      role="status"
+      aria-live="polite"
+      class="rounded-[0.25rem] border border-brass/40 bg-brass/10 p-4 text-sm text-ink-dark"
+      hidden
+    ></div>
+  </div>
+</form>
+
+<script>
+  const quoteForms = document.querySelectorAll<HTMLFormElement>('form[data-ata-quote-form]');
+
+  quoteForms.forEach((form) => {
+    const formId = form.id;
+    const phoneRaw = form.dataset.phoneRaw || '905063090806';
+    const emailAddress = form.dataset.email || 'iletisim@atayalitiminsaat.com';
+
+    // Pre-select service if ?hizmet=... query param exists
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('hizmet');
+    const selectEl = form.querySelector<HTMLSelectElement>('select[name="service"]');
+    if (preselected && selectEl) {
+      for (const opt of selectEl.options) {
+        if (opt.value.toLowerCase() === preselected.toLowerCase()) {
+          selectEl.value = opt.value;
+          break;
+        }
+      }
+    }
+
+    const validateField = (input: HTMLInputElement): boolean => {
+      const errId = input.getAttribute('aria-describedby');
+      const errEl = errId ? document.getElementById(errId) : null;
+      const value = input.value.trim();
+      let message = '';
+
+      if (input.required && !value) {
+        message = 'Bu alan zorunludur.';
+      } else if (input.name === 'fullName' && value.length < 2) {
+        message = 'Lütfen en az 2 karakter içeren ad soyad girin.';
+      } else if (input.name === 'phone' && value.replace(/\D/g, '').length < 10) {
+        message = 'Lütfen geçerli bir telefon numarası girin (en az 10 rakam).';
+      }
+
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.hidden = false;
+        }
+        return false;
+      }
+
+      input.removeAttribute('aria-invalid');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+      return true;
+    };
+
+    const inputs = form.querySelectorAll<HTMLInputElement>('input[required]');
+    inputs.forEach((input) => {
+      // Validate on blur, clear on input (Modern Web Guidance timing matrix)
+      input.addEventListener('blur', () => validateField(input));
+      input.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          validateField(input);
+        }
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let firstInvalid: HTMLInputElement | null = null;
+
+      inputs.forEach((input) => {
+        const ok = validateField(input);
+        if (!ok && !firstInvalid) firstInvalid = input;
+      });
+
+      if (firstInvalid) {
+        (firstInvalid as HTMLInputElement).focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('fullName') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const district = String(data.get('district') || '').trim();
+      const service = String(data.get('service') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      const lines = [
+        'Merhaba Ata Yalıtım İnşaat, ücretsiz keşif talebi oluşturmak istiyorum.',
+        `Ad Soyad: ${name}`,
+        `Telefon: ${phone}`,
+        `İlçe/Konum: ${district}`,
+        `Hizmet/Ürün: ${service}`,
+      ];
+      if (notes) lines.push(`Detay: ${notes}`);
+
+      const encoded = encodeURIComponent(lines.join('\n'));
+      const waUrl = `https://wa.me/${phoneRaw}?text=${encoded}`;
+      const mailUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(`Keşif Talebi — ${service}`)}&body=${encoded}`;
+
+      const statusEl = document.getElementById(`${formId}-status`);
+      if (statusEl) {
+        statusEl.innerHTML = '';
+        const p = document.createElement('p');
+        p.textContent =
+          'Keşif talebiniz hazırlandı. Aşağıdaki bağlantılardan WhatsApp veya e-posta ile hemen iletebilirsiniz:';
+        const actions = document.createElement('div');
+        actions.className = 'mt-3 flex flex-wrap gap-3';
+
+        const waLink = document.createElement('a');
+        waLink.href = waUrl;
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.className =
+          'inline-flex items-center rounded-[0.25rem] bg-brass px-4 py-2 text-xs font-bold uppercase tracking-wider text-anthracite no-underline';
+        waLink.textContent = "WhatsApp'ta Aç";
+
+        const mailLink = document.createElement('a');
+        mailLink.href = mailUrl;
+        mailLink.className =
+          'inline-flex items-center rounded-[0.25rem] border border-ink-dark/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-ink-dark no-underline';
+        mailLink.textContent = 'E-posta Uygulamasında Aç';
+
+        actions.append(waLink, mailLink);
+        statusEl.append(p, actions);
+        statusEl.hidden = false;
+      }
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>

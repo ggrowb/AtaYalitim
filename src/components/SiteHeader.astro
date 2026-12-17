@@ -1,0 +1,207 @@
+---
+import BrandMark from './BrandMark.astro';
+import { withBase } from '../utils/paths';
+import { SITE } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: 'Ana Sayfa', href: '/' },
+  { label: 'Uzmanlıklar', href: '/uzmanliklar/' },
+  { label: 'Waterproof Beton - 008', href: '/waterproof-beton-008/' },
+  { label: 'Kurumsal', href: '/kurumsal/' },
+  { label: 'İletişim', href: '/iletisim/' },
+];
+
+const normalize = (p: string) => {
+  const clean = p.replace(/^\/AtaYalitim/i, '') || '/';
+  return clean.endsWith('/') ? clean : `${clean}/`;
+};
+
+const activeNorm = normalize(currentPath);
+---
+
+<header class="site-header" id="site-header">
+  <!-- Command Utility Ribbon -->
+  <div class="hidden sm:block border-b border-ink-dark/10 bg-[#0d1013] text-steel-400">
+    <div class="mx-auto flex max-w-[84rem] flex-wrap items-center justify-between gap-3 px-4 py-1.5 font-mono text-[0.72rem] tracking-wider uppercase sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="text-brass-bright font-bold">1980'DEN GÜNÜMÜZE</span>
+        <span aria-hidden="true" class="text-steel-700">|</span>
+        <span>YENİMAHALLE &amp; ÇANKAYA / ANKARA</span>
+        <span aria-hidden="true" class="hidden md:inline text-steel-700">|</span>
+        <span class="hidden md:inline">7 GÜN 08:00–19:00</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a
+          href={SITE.emailHref}
+          class="hidden lg:inline text-steel-400 hover:text-ink-dark transition-colors no-underline lowercase"
+        >
+          {SITE.email}
+        </a>
+        <a
+          href={SITE.phoneHref}
+          class="font-bold text-ink-dark hover:text-brass-bright transition-colors no-underline"
+        >
+          {SITE.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-inner" id="header-inner">
+    <a
+      class="site-logo inline-flex items-center no-underline"
+      href={withBase('/')}
+      aria-label="Ata Yalıtım İnşaat ana sayfa"
+    >
+      <BrandMark />
+    </a>
+
+    <nav class="site-nav" aria-label="Ana">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+        <span>Menü</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {navItems.map((item) => {
+          const isCurrent = normalize(item.href) === activeNorm;
+          return (
+            <li>
+              <a
+                class="nav-link"
+                href={withBase(item.href)}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+        <li class="mt-2 pt-2 border-t border-ink-dark/15 [.is-wide_&]:mt-0 [.is-wide_&]:pt-0 [.is-wide_&]:border-t-0 [.is-wide_&]:ms-2">
+          <a
+            href={withBase('/iletisim/#kesif-formu')}
+            class="inline-flex min-h-[2.65rem] w-full items-center justify-center gap-2 rounded-[0.25rem] bg-brass px-4 py-2 text-sm font-bold tracking-wide text-anthracite uppercase no-underline transition-colors hover:bg-brass-bright [.is-wide_&]:w-auto"
+          >
+            <span>Ücretsiz Keşif Al</span>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Modern Web Guidance: feature-detected Popover polyfill + dynamic inline/popover navbar measurement
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.getElementById('site-header');
+  const inner = document.getElementById('header-inner');
+  const menu = document.getElementById('site-menu');
+
+  if (header && inner && menu) {
+    let lastCollapsedWidth = 0;
+
+    const updateNavLayout = () => {
+      const currentWidth = header.clientWidth;
+      const isCurrentlyWide = header.classList.contains('is-wide');
+
+      if (!isCurrentlyWide && lastCollapsedWidth > 0 && currentWidth <= lastCollapsedWidth) {
+        return;
+      }
+
+      const wasPopoverOpen =
+        !isCurrentlyWide &&
+        menu.hasAttribute('popover') &&
+        menu.matches(':popover-open');
+
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      menu.removeAttribute('popover');
+
+      const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+      if (fitsInline) {
+        lastCollapsedWidth = 0;
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        lastCollapsedWidth = currentWidth;
+        if (wasPopoverOpen && typeof menu.showPopover === 'function') {
+          try {
+            menu.showPopover();
+          } catch {
+            // ignore if polyfill still initializing
+          }
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    const ro = new ResizeObserver(updateNavLayout);
+    ro.observe(header);
+    ro.observe(menu);
+
+    menu.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest('a');
+      if (link && !header.classList.contains('is-wide') && menu.matches(':popover-open')) {
+        if (typeof menu.hidePopover === 'function') {
+          try {
+            menu.hidePopover();
+          } catch {
+            // ignore
+          }
+        }
+      }
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateNavLayout);
+    }
+    updateNavLayout();
+  }
+</script>
